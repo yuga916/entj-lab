@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENTJくんに相談|ENTJくんの相性ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#3B3A8F; --ink2:#6D6BD0; --lav:#F1F0FB; --lav2:#E4E2F7;
+    --text:#3A3A44; --sub:#9A98B0; --line:#ECEAF6;
+    --grad:linear-gradient(135deg,#3B3A8F,#6D6BD0);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body { font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic StdN","Hiragino Sans",sans-serif; background:#E9E8F2; color:var(--text); display:flex; justify-content:center; }
+  .app { width:100%; max-width:430px; background:#fff; min-height:100vh; display:flex; flex-direction:column; box-shadow:0 0 40px rgba(59,58,143,.12); }
+
+  /* header */
+  .topbar { padding:12px 16px 10px; text-align:center; border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:10; }
+  .topbar .en { font-family:"Jost",sans-serif; font-size:8px; letter-spacing:.42em; color:var(--ink2); display:block; margin-bottom:2px; }
+  .topbar .jp { font-weight:900; color:var(--ink); font-size:13px; letter-spacing:.14em; }
+
+  /* hero(コンパクト) */
+  .hero { background:var(--grad); color:#fff; padding:18px 18px 16px; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,.08); top:-70px; right:-40px; }
+  .hero-row { display:flex; gap:14px; align-items:center; position:relative; }
+  .avatar { width:58px; height:58px; border-radius:50%; background:#fff; flex:0 0 auto; display:flex; align-items:center; justify-content:center; border:2.5px solid rgba(255,255,255,.7); }
+  .avatar svg { width:44px; height:44px; }
+  .hero h1 { font-size:17px; font-weight:900; line-height:1.45; letter-spacing:.04em; }
+  .hero .sub-copy { font-size:10.5px; opacity:.92; margin-top:4px; line-height:1.7; }
+  .badges { display:flex; gap:6px; margin-top:12px; position:relative; }
+  .badge { flex:1; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); border-radius:10px; padding:7px 4px; text-align:center; }
+  .badge b { display:block; font-size:9.5px; font-weight:900; letter-spacing:.03em; }
+  .badge span { font-size:8px; opacity:.85; display:block; margin-top:2px; }
+
+  /* chat */
+  .chat { flex:1; padding:16px 14px 8px; background:#FBFAFF; display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
+  .msg { display:flex; gap:8px; align-items:flex-end; max-width:88%; }
+  .msg .mini { width:28px; height:28px; border-radius:50%; background:var(--lav); border:1.5px solid var(--lav2); flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
+  .msg .mini svg { width:20px; height:20px; }
+  .bubble { background:#fff; border:1px solid var(--line); border-radius:16px 16px 16px 4px; padding:11px 13px; font-size:12.5px; line-height:1.9; }
+  .msg.user { align-self:flex-end; flex-direction:row-reverse; }
+  .msg.user .bubble { background:var(--grad); color:#fff; border:none; border-radius:16px 16px 4px 16px; }
+  .name { font-family:"Jost",sans-serif; font-size:8px; letter-spacing:.2em; color:var(--sub); margin:0 0 3px 36px; }
+  .typing { display:inline-flex; gap:4px; padding:13px 14px; }
+  .typing i { width:6px; height:6px; border-radius:50%; background:var(--ink2); opacity:.4; animation:tp 1s infinite; }
+  .typing i:nth-child(2){ animation-delay:.2s } .typing i:nth-child(3){ animation-delay:.4s }
+  @keyframes tp { 0%,100%{opacity:.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)} }
+
+  /* gate card in chat */
+  .gatecard { background:#fff; border:1.5px solid var(--lav2); border-radius:16px; padding:14px; text-align:center; margin:4px auto; max-width:92%; }
+  .gatecard b { font-size:12.5px; font-weight:900; color:#26263A; display:block; line-height:1.7; }
+  .gatecard p { font-size:10px; color:var(--sub); margin-top:4px; line-height:1.8; }
+  .line-btn { display:block; background:#06C755; color:#fff; font-weight:900; font-size:12.5px; letter-spacing:.06em; padding:12px; border-radius:999px; margin-top:10px; box-shadow:0 6px 16px rgba(6,199,85,.25); }
+
+  /* chips + input */
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:10px 14px 4px; background:#FBFAFF; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; border:1.5px solid var(--lav2); background:#fff; color:var(--ink); border-radius:999px; padding:9px 14px; font-size:11px; font-weight:700; cursor:pointer; }
+  .inputbar { display:flex; gap:8px; padding:10px 14px; background:#FBFAFF; position:sticky; bottom:0; border-top:1px solid var(--line); align-items:center; }
+  .inputbar input { flex:1; border:1.5px solid var(--lav2); background:#fff; border-radius:999px; padding:12px 16px; font-size:13px; font-family:inherit; outline:none; color:var(--text); }
+  .inputbar input:focus { border-color:var(--ink2); }
+  .send { width:42px; height:42px; border-radius:50%; background:var(--grad); border:none; color:#fff; font-size:16px; cursor:pointer; box-shadow:0 4px 12px rgba(59,58,143,.3); flex:0 0 auto; }
+  .quota { text-align:center; font-size:9px; color:var(--sub); padding:4px 0 8px; background:#FBFAFF; }
+
+  /* footer */
+  .foot { padding:12px 16px 18px; background:#FBFAFF; border-top:1px solid var(--line); }
+  .foot p { font-size:9px; color:var(--sub); line-height:1.9; }
+  .foot .diag { display:block; text-align:center; border:1.5px solid var(--ink); color:var(--ink); font-weight:900; font-size:12px; border-radius:999px; padding:11px; margin-bottom:10px; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar"><span class="en">ENTJ COMPATIBILITY LAB</span><span class="jp">ENTJくんの相性ラボ</span></div>
+
+  <div class="hero">
+    <div class="hero-row">
+      <div class="avatar">
+        <svg viewBox="0 0 48 48"><polygon points="24,4 34,10 34,20 24,26 14,20 14,10" fill="#2E2D73"/><polygon points="24,8 30,11.5 24,15 18,11.5" fill="#F0C9A8"/><rect x="19" y="14" width="10" height="5" rx="1" fill="#F0C9A8"/><polygon points="24,26 38,34 38,44 10,44 10,34" fill="#5B59B8"/><polygon points="24,26 30,30 24,40 18,30" fill="#fff"/><polygon points="24,30 26,34 24,40 22,34" fill="#B33A5B"/></svg>
+      </div>
+      <div>
+        <h1>ENTJの彼のこと、<br>ENTJの僕に聞いてください！</h1>
+        <div class="sub-copy">彼の頭の中を「彼側」から答える、ENTJくんのAI分身です</div>
+      </div>
+    </div>
+    <div class="badges">
+      <div class="badge"><b>本人の思考を搭載</b><span>ENTJ本人が監修・回答設計</span></div>
+      <div class="badge"><b>TikTokの相談を学習</b><span>コメント欄の悩みと回答を再現</span></div>
+      <div class="badge"><b>24時間いつでも</b><span>深夜の不安にも即レス</span></div>
+    </div>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="chips" id="chips">
+    <button class="chip" onclick="ask('復縁ってあり？')">復縁ってあり？</button>
+    <button class="chip" onclick="ask('急に「かわいい」って言われた')">急に褒められた</button>
+    <button class="chip" onclick="ask('「なんでもいい」はダメ？')">なんでもいいはダメ？</button>
+    <button class="chip" onclick="ask('連絡がそっけない')">連絡がそっけない</button>
+    <button class="chip" onclick="ask('ケンカした')">ケンカした</button>
+    <button class="chip" onclick="ask('彼を振り向かせたい')">振り向かせたい</button>
+    <button class="chip" onclick="ask('会いたいって言ってくれない')">会いたいと言わない</button>
+  </div>
+  <div class="inputbar">
+    <input id="input" type="text" placeholder="彼のことで気になっていることは？" onkeydown="if(event.key==='Enter')send()">
+    <button class="send" onclick="send()">↑</button>
+  </div>
+  <div class="quota" id="quota">無料相談:今日はあと <b id="left">5</b> 往復</div>
+
+  <div class="foot">
+    <a class="diag" href="#">2人の相性を診断する(無料・1分)</a>
+    <p>※このチャットはENTJ本人が監修したAIです。トークは本人も確認し、回答の改善に使われます。内容は一般的なアドバイスであり、特定の結果を保証するものではありません。本サービスは特定の性格検査団体とは無関係です。つらい気持ちが続くときは、1人で抱え込まず信頼できる人や専門の窓口にも頼ってくださいね。</p>
+  </div>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const AVA = '<svg viewBox="0 0 48 48"><polygon points="24,4 34,10 34,20 24,26 14,20 14,10" fill="#2E2D73"/><polygon points="24,8 30,11.5 24,15 18,11.5" fill="#F0C9A8"/><rect x="19" y="14" width="10" height="5" rx="1" fill="#F0C9A8"/><polygon points="24,26 38,34 38,44 10,44 10,34" fill="#5B59B8"/><polygon points="24,26 30,30 24,40 18,30" fill="#fff"/></svg>';
+let leftCount = 5;
+let gateShown = false;
+
+function el(html){ const d=document.createElement('div'); d.innerHTML=html; return d.firstElementChild; }
+function scrollBottom(){ chat.scrollTop = chat.scrollHeight; }
+
+function botSay(text){
+  const t = el('<div class="msg"><div class="mini">'+AVA+'</div><div class="bubble typing"><i></i><i></i><i></i></div></div>');
+  chat.appendChild(t); scrollBottom();
+  setTimeout(()=>{ t.querySelector('.bubble').outerHTML = '<div class="bubble">'+text+'</div>'; scrollBottom(); }, 900 + Math.min(text.length*8, 1200));
+}
+function userSay(text){
+  chat.appendChild(el('<div class="msg user"><div class="bubble"></div></div>'));
+  chat.lastElementChild.querySelector('.bubble').textContent = text;
+  scrollBottom();
+}
+function showGate(){
+  gateShown = true;
+  setTimeout(()=>{
+    chat.appendChild(el('<div class="gatecard"><b>もっと詳しく聞きたい方へ</b><p>LINE登録(無料)で、回数無制限の相談と、あなたの相性診断に合わせた詳しい攻略が見られます。トークは本人も読んでいます！</p><a class="line-btn" href="#">LINEで友だち追加して続ける(無料)</a></div>'));
+    scrollBottom();
+  }, 2600);
+}
+
+const REPLIES = [
+  { keys:['復縁','別れ','戻り'], text:'結論から言うと、僕たちは「復縁なし派」と決まっているわけではないです。場合によってはあります！ただ条件があって、別れたきっかけがちゃんと改善されていて「今度は長期的にうまくいく」と腑に落ちたときだけです。僕たちは感情や寂しさで戻ることはしません。ちなみに僕たちには「却下した提案も次の機会に入れてる」という習性があります。一度終わった関係でも、判断材料が更新されれば再計算は始まるんです。なので気持ちをぶつけ直すより「あの時の原因はこう変わった」を1つ、事実ベースで伝えられる状態を作るところからだと思います！' },
+  { keys:['かわいい','褒め','急に'], text:'いい質問です！僕たちの行動データに「かわいいは不意打ちで言う。しかも言うタイミングを計算してる」というのがあります。つまり急に言われたなら、それは彼の中で準備されていた一手の可能性が高いです！ただし欲目的の発言かは見分ける必要があります。本気の僕たちは、決めたら行動が早い。会う予定を自分から具体的に出してくるか、昼の時間に誘ってくるかを見てください。言葉より、時間の使い方に本音が出ます！' },
+  { keys:['なんでもいい','任せ'], text:'正直に言うと、「なんでもいい」は僕たちがいちばん困る返事です！僕たちは希望を聞きたくないのではなく、あなたの希望という「判断材料」がほしいんです。デートプランは完璧に組みたい、でも希望も聞きたい。この2つが僕たちの中で同居しています。「お肉の気分」「静かなお店がいい」くらいの方向性を1つくれるだけで、彼は喜んで完璧なプランを組みますよ！ちなみに、その場で却下された提案も彼は次の機会にちゃんと入れています！' },
+  { keys:['連絡','そっけない','未読','既読','返信','電話'], text:'まず安心してほしいのですが、僕たちのLINEは「短い。でも返す」が基本仕様です！短文=効率であって、冷めたわけではありません。既読スルーはしない主義ですし、連絡が減るときは冷めたのではなく何かに集中しているだけのことが多いです。電話の切り際が急なのも悪気ゼロです。見るべきは文面の温度より行動です。会う予定の相談に乗ってくるか、「着いたら連絡して」と言ってくるか。そこがあるなら、心配いらないと僕は思います！' },
+  { keys:['ケンカ','喧嘩','怒','言い合い','沈黙'], text:'先に結論です:その場で決着をつけようとしないでください！僕たちは論理で詰めそうに見えて、実は「沈黙で怒る」タイプです。感情的に怒鳴ることはほぼありません。だから彼が黙ったら、それは怒りの整理中です。「気持ちが追いつくまで少し時間がほしい」と一言だけ伝えて、いったん区切ってください。時間を置いた僕たちは、勝ち負けモードになっていたことをちゃんと反省します。驚くくらい素直に歩み寄ってくれるはずです！' },
+  { keys:['好き','脈','本気','両想い'], text:'僕たちの脈ありは、正直分かりやすすぎます！行動データから挙げると:①好きな人の前では早口になる ②「会いたい」と言えず「時間空いた？」と聞く ③歩くスピードが気づいたら減速してる ④「寒くない？」「疲れてない？」が増える ⑤将来やビジョンの話を自然に振ってくる。3つ以上当てはまったら、かなり前向きに考えていい状況だと思います！彼の最近の行動、いくつ当てはまりますか？' },
+  { keys:['会いたい','寂しい','素直','冷たい','塩'], text:'これは僕たちの内面データの核心です。僕たちは外では塩対応に見えますが、本当は誰より寂しがりです！「会いたい」と言えずに「時間空いた？」と聞くし、会いたいのはたぶん彼の方が先です。ただ、弱音の吐き方が分からないだけなんです。弱音を見せるのは本命だけ。もし彼があなたに少しでも弱い部分を見せたことがあるなら、それはかなり特別なサインだと思ってください！' },
+  { keys:['落と','振り向','好かれ','距離を縮め','アプローチ'], text:'結論から言うと、僕たちの恋は「尊敬」から始まります！最短ルートは、尊敬ポイントを1つ作ることです。何か1つ、あなたの得意なことを見せてください。掃除が得意、くらいでいいんです。そして褒めるなら「すごい」より「尊敬してる」が刺さります。「頼りにしてる」と言われると僕たちは無敵になります！あと上級テクをひとつ:彼が「俺天才だから」と言ったら「知ってる」と返してみてください。あれは照れ隠しなので、その返しが一番効きます！' },
+  { keys:['デート','誘','プラン','お店','初めて'], text:'僕たちとのデートで知っておいてほしい仕様があります！店・ルート・時間は全部下調べ済み、雨天プランまで最初から存在します。待ち合わせには5分前に着いています。だから、プランは安心して任せて大丈夫です！その代わり「希望も聞きたい」が本音なので、方向性を1つだけ伝えてあげてください。あと記念日を忘れることはまずないタイプで、店は1ヶ月前から決めています。サプライズより確実に喜ぶもの派なので、欲しいものは素直に伝えてOKです！' },
+  { keys:['愚痴','疲れた','聞いてほしい','相談したら'], text:'あるあるですね。僕たちは愚痴に解決策を返しがちです！あなたが共感してほしいだけのときも、頭が勝手に「解決できる案件」として処理してしまうんです。対策はシンプルで、話す前に「今日は聞いてほしいだけ」と先に言ってください。仕様が分かれば、僕たちは最高の聞き役に切り替えられます。ちなみに「疲れた」と言われたら飛んでいくのが僕たちです。頼ってもらえること自体が、僕たちにとってはご褒美なので！' },
+  { keys:['嫉妬','ヤキモチ','男友達','束縛'], text:'正直に言うと、僕たちは「嫉妬しない」と言い張りますが、あなたの友達の男の話は全部覚えています！顔に出さない練習をしているだけです。束縛はしたくない、でも心配はする。だから「着いたら連絡して」は欠かさず言うタイプです。もし彼の嫉妬を確かめたいなら、煽るより「あなたが一番頼りになる」と伝える方が、僕たちは安心して素直になれます。不安にさせる駆け引きは、僕たちには逆効果です！' }
+];
+const DEFAULT_REPLY = 'なるほど。僕の中にはENTJの恋愛行動データと、TikTokのコメント欄で答えてきた相談のアーカイブが入っています。判断材料があるほど正確に答えられるので、「いまの関係(片思い/交際中/復縁)」と「直近の彼の行動」をもう少し教えてください！彼の頭の中を、彼側から解説しますよ！';
+
+function reply(text){
+  const hit = REPLIES.find(r => r.keys.some(k => text.includes(k)));
+  botSay(hit ? hit.text : DEFAULT_REPLY);
+}
+
+function ask(text){ handle(text); }
+function send(){
+  const input = document.getElementById('input');
+  if(!input.value.trim()) return;
+  handle(input.value.trim());
+  input.value='';
+}
+function handle(text){
+  if(leftCount<=0){ if(!gateShown) showGate(); return; }
+  userSay(text);
+  leftCount--;
+  document.getElementById('left').textContent = leftCount;
+  reply(text);
+  if(leftCount===2 && !gateShown) showGate();
+  if(leftCount===0 && !gateShown) showGate();
+}
+
+// opening
+setTimeout(()=>{ chat.appendChild(el('<p class="name">ENTJ-KUN</p>')); botSay('こんにちは、ENTJくんです！TikTokのコメント欄で答えてきたたくさんの相談と、ENTJである僕自身の思考をもとに、「彼が考えていること」を彼側から解説します。気になっていること、気軽に聞いてください！'); }, 500);
+</script>
+</body>
+</html>
